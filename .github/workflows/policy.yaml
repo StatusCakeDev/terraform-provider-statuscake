@@ -1,7 +1,7 @@
 ---
 name: policy
 on:
-  pull_request_target:
+  pull_request:
   push:
     branches:
     # Run on merge queue branches for branch protection compatibility.
@@ -13,5 +13,6 @@ jobs:
   quality-checks:
     uses: StatusCakeDev/shared-workflows/.github/workflows/policy.yaml@v1
     with:
-      enable-merge-commit-check: ${{ github.event_name == 'pull_request_target' }}
-      enable-commit-message-check: ${{ github.event_name == 'pull_request_target' }}
+      enable-merge-commit-check: ${{ github.event_name == 'pull_request' }}
+      enable-commit-message-check: ${{ github.event_name == 'pull_request' }}
+      markdown-args: -e docs
