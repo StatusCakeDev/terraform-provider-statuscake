@@ -31,7 +31,7 @@ help:
 	@echo "  all     Build and test the project (default)"
 	@echo "  build   Build the project"
 	@echo "  docs    Generate documentation"
-	@echo "  test    Run the tests, of a release and of a development build (needs the terraform CLI)"
+	@echo "  test    Run the tests, of a release and of a development build (downloads terraform if not found)"
 	@echo "  clean   Clean the project"
 
 .PHONY: build
@@ -48,7 +48,8 @@ docs:
 
 # These tests exercise the provider through the Terraform CLI but talk to a fake
 # of the API, so they create nothing. Without a terraform binary on the PATH
-# (or TF_ACC_TERRAFORM_PATH) the ones that need it are skipped.
+# (or TF_ACC_TERRAFORM_PATH) the latest one is downloaded for the run. If that
+# fails, the ones that need it are skipped, except in CI, where the run fails.
 #
 # The tests that need an API to talk to run only in a development build, which
 # has the setting that points the provider at one. The others run in both.
